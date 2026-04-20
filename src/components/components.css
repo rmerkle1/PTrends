@@ -1,0 +1,428 @@
+/* =============================================
+   Reset
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* =============================================
+   PeriodicTableMode
+   ============================================= */
+.ptmode {
+  min-height: 100vh;
+  background: #eef1f5;
+  padding: 20px 24px 48px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.ptmode__header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  justify-content: center;
+}
+
+.ptmode__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a202c;
+  letter-spacing: -0.02em;
+}
+
+/* =============================================
+   Table top bar (layers + compare toggle)
+   ============================================= */
+.table-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+/* Compare toggle label wrapper */
+.compare-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.compare-toggle__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #4a5568;
+  white-space: nowrap;
+}
+
+/* iOS-style toggle switch */
+.toggle-switch {
+  display: inline-flex;
+  align-items: center;
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: #d1d9e0;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  outline: none;
+  flex-shrink: 0;
+}
+
+.toggle-switch:focus-visible {
+  box-shadow: 0 0 0 2px #00addb;
+}
+
+.toggle-switch--on {
+  background: #00addb;
+}
+
+.toggle-switch__thumb {
+  position: absolute;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  transition: transform 0.2s ease;
+}
+
+.toggle-switch--on .toggle-switch__thumb {
+  transform: translateX(16px);
+}
+
+/* =============================================
+   Atom viewer panels
+   ============================================= */
+.ptmode__viewers {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.ptmode__viewers--compare {
+  gap: 16px;
+}
+
+/* =============================================
+   AtomViewer
+   ============================================= */
+.atom-viewer {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  padding: 16px 20px 12px;
+  width: 400px;
+}
+
+.atom-viewer--empty-slot {
+  border: 2px dashed #d1d9e0;
+  box-shadow: none;
+  background: #f8fafc;
+}
+
+.atom-viewer__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  color: #a0aec0;
+  font-size: 0.85rem;
+  text-align: center;
+  font-style: italic;
+}
+
+.atom-viewer__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.atom-viewer__symbol {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1a202c;
+  line-height: 1;
+  min-width: 2.4rem;
+  text-align: center;
+}
+
+.atom-viewer__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atom-viewer__name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a202c;
+}
+
+.atom-viewer__sub {
+  font-size: 0.75rem;
+  color: #718096;
+}
+
+.atom-viewer__svg {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: block;
+}
+
+/* =============================================
+   PeriodicTable
+   ============================================= */
+.periodic-table-wrapper {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 16px 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  overflow-x: auto;
+}
+
+/* Layer selector bar — inside the table top bar */
+.layer-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.layer-selector__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.layer-selector__divider {
+  color: #cbd5e0;
+  font-size: 1.1rem;
+  font-weight: 300;
+  padding: 0 4px;
+  user-select: none;
+}
+
+.layer-btn {
+  border: 1.5px solid #e2e8f0;
+  background: #f7fafc;
+  color: #4a5568;
+  border-radius: 20px;
+  padding: 4px 13px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.layer-btn:hover {
+  border-color: #a0aec0;
+  background: #edf2f7;
+}
+
+.layer-btn--active {
+  background: #00addb;
+  border-color: #00addb;
+  color: #fff;
+  font-weight: 600;
+}
+
+.layer-btn--active:hover {
+  background: #009ac5;
+  border-color: #009ac5;
+}
+
+/* Group number header row */
+.periodic-table-group-row {
+  display: grid;
+  grid-template-columns: repeat(18, 52px);
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.periodic-table-group-num {
+  width: 52px;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: #b0bec5;
+  letter-spacing: 0.04em;
+  padding-bottom: 2px;
+}
+
+.periodic-table-grid {
+  display: grid;
+  grid-template-columns: repeat(18, 52px);
+  grid-template-rows: repeat(10, 52px);
+  gap: 2px;
+}
+
+/* =============================================
+   ElementCell
+   ============================================= */
+.element-cell {
+  width: 52px;
+  height: 52px;
+  position: relative;
+  cursor: pointer;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  border: 1.5px solid transparent;
+  padding-top: 10px; /* room for the atomic number at top */
+}
+
+.element-cell:hover {
+  transform: scale(1.15);
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+.element-cell--selected {
+  border-color: #1a202c;
+  box-shadow: 0 0 0 2px #1a202c;
+}
+
+.element-cell__circle {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s ease;
+  flex-shrink: 0;
+}
+
+.element-cell__circle--null {
+  border: 2px dashed rgba(0,0,0,0.2);
+  background: transparent !important;
+}
+
+.element-cell__number {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 7.5px;
+  font-weight: 600;
+  color: rgba(0,0,0,0.5);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.element-cell__symbol {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+/* Placeholder cells */
+.element-cell--placeholder {
+  cursor: default;
+  background: #f4f6f8 !important;
+  border: 1.5px dashed #d1d9e0 !important;
+}
+
+.element-cell--placeholder:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.element-cell__placeholder-text {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #b0bec5;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Tooltip */
+.element-cell__tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a202c;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+  line-height: 1.5;
+}
+
+.element-cell__tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #1a202c;
+}
+
+.element-cell__tooltip-name {
+  font-weight: 700;
+  display: block;
+}
+
+.element-cell__tooltip-value {
+  display: block;
+  color: #a0aec0;
+  font-size: 10px;
+}
+
+/* =============================================
+   Color scale legend
+   ============================================= */
+.color-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.color-legend__bar {
+  width: 160px;
+  height: 10px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.color-legend__label {
+  font-size: 0.7rem;
+  color: #9aabb8;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.color-legend__range {
+  font-size: 0.7rem;
+  color: #718096;
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+/* =============================================
+   App.css overrides
+   ============================================= */
+body {
+  background: #eef1f5;
+}
